@@ -55,6 +55,9 @@
      - `DefaultBackgroundColor` = `<data>+/TuAA==</data>`（十六进制 `FBF4EE00`，对应浅天蓝 `#EEF4FB`，可让 OpenCanopy 自动切换深色启动项标签文字并消除切换黑屏闪烁）
    - **`NVRAM → Delete → 4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14`**：
      - 添加字符串项 `DefaultBackgroundColor`（确保重启立即覆盖旧 NVRAM 值）
+   - **`NVRAM → Add / Delete → 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102`（重要防白字）**：
+     - 若你的 `config.plist` 中（或主板 NVRAM 中）存在 OpenCore 扩展键 `background-color`（常见默认值为纯黑 `<data>AAAAAA==</data>` / `00000000`），**OpenCore 1.0.x 会优先读取 `4D1FDA02-...:background-color` 并忽略 `DefaultBackgroundColor`**，导致浅色背景下启动项文字仍为白色几乎看不清！
+     - 请务必将 `NVRAM → Add → 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102 → background-color` 同步改为 `<data>+/TuAA==</data>`（`FBF4EE00`）或删除该键，并在 `NVRAM → Delete → 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102` 中添加字符串项 `background-color`（使用 `OpenCanopy Theme Studio v1.0.1+` 自动切换时已自动同步处理这两个 GUID）。
    - **`UEFI → Output`**：
      - `Resolution` = `Max`，`UIScale` = `0`（自动 2x HiDPI）
 3. 使用 `plutil -lint EFI/OC/config.plist` 校验无误后重启即可生效。
